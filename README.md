@@ -6,6 +6,7 @@
 - **Whoami:** servicio preparado para escalarse a varias réplicas.
 - **Docker DNS:** resuelve `whoami` hacia las réplicas disponibles.
 - **Red `red-g3`:** comunicación interna entre Nginx y Whoami.
+- **Dockerfile:** construye la imagen de Nginx con la interfaz y su configuración incluidas.
 
 ## Flujo del balanceador
 
@@ -57,6 +58,7 @@ flowchart LR
 
 ```bash
 docker compose config
+docker compose build nginx
 docker compose up -d
 docker compose up -d --scale whoami=3
 docker compose ps
@@ -66,6 +68,8 @@ curl http://localhost:8085
 ```
 
 El puerto `8085` del equipo anfitrión se conecta con el puerto `80` de Nginx. El servicio `whoami` se comunica internamente mediante la red `red-g3`.
+
+La imagen del balanceador se construye con [Dockerfile](./Dockerfile), que copia [nginx.conf](./nginx.conf), [index.html](./index.html), [styles.css](./styles.css) y [app.js](./app.js) dentro del contenedor. Por eso la aplicación puede ejecutarse en otro equipo sin depender de montajes locales.
 
 ## Interfaz de demostración
 
