@@ -1,0 +1,47 @@
+﻿Host: DESKTOP-1C83R1Q
+Fecha: Sun Nov 29 12:11:37 CST 2026
+=== Balanceo inicial ===
+Petición 1: Hostname: ed029c05a113
+Petición 2: Hostname: 398fafe5fc38
+Petición 3: Hostname: 398fafe5fc38
+Petición 4: Hostname: ed029c05a113
+Petición 5: Hostname: 398fafe5fc38
+Petición 6: Hostname: ed029c05a113
+Petición 7: Hostname: ed029c05a113
+Petición 8: Hostname: a6fe107d9e82
+Petición 9: Hostname: a6fe107d9e82
+Petición 10: Hostname: ed029c05a113
+Petición 11: Hostname: ed029c05a113
+Petición 12: Hostname: a6fe107d9e82
+Réplicas observadas: 3 / 3
+ed029c05a113190845cc3f8afec297a18b8806e1714cc2d873f6beaa86adbaeb
+=== Continuidad tras fallo ===
+Petición 1: Hostname: 398fafe5fc38
+Petición 2: Hostname: 398fafe5fc38
+Petición 3: Hostname: a6fe107d9e82
+Petición 4: Hostname: a6fe107d9e82
+Petición 5: Hostname: 398fafe5fc38
+Petición 6: Hostname: 398fafe5fc38
+Petición 7: Hostname: a6fe107d9e82
+Petición 8: Hostname: a6fe107d9e82
+Petición 9: Hostname: a6fe107d9e82
+Petición 10: Hostname: 398fafe5fc38
+Petición 11: Hostname: 398fafe5fc38
+Petición 12: Hostname: a6fe107d9e82
+Réplicas observadas: 2 / 2
+ed029c05a113190845cc3f8afec297a18b8806e1714cc2d873f6beaa86adbaeb
+=== Recuperación ===
+Petición 1: Hostname: ed029c05a113
+Petición 2: Hostname: a6fe107d9e82
+Petición 3: Hostname: ed029c05a113
+Petición 4: Hostname: a6fe107d9e82
+Petición 5: Hostname: ed029c05a113
+Petición 6: Hostname: 398fafe5fc38
+Petición 7: Hostname: ed029c05a113
+Petición 8: Hostname: 398fafe5fc38
+Petición 9: Hostname: a6fe107d9e82
+Petición 10: Hostname: 398fafe5fc38
+Petición 11: Hostname: 398fafe5fc38
+Petición 12: Hostname: a6fe107d9e82
+Réplicas observadas: 3 / 3
+Pruebas completadas sin incidencias observadas.
