@@ -1,0 +1,38 @@
+
+# Arquitectura de Computadoras - Grupo 3
+# Integrante 1: Infraestructura Docker
+
+name: g3-balanceo-ha
+
+services:
+  # Servicio balanceador de carga
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "8085:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - whoami
+    networks:
+      - red-g3
+    cpus: 0.50
+    mem_limit: 128m
+    restart: unless-stopped
+
+  # Servicio web preparado para escalamiento horizontal
+  whoami:
+    image: traefik/whoami:v1.11
+    expose:
+      - "80"
+    networks:
+      - red-g3
+    cpus: 0.25
+    mem_limit: 64m
+    restart: unless-stopped
+
+# Red de comunicación entre contenedores
+networks:
+  red-g3:
+    name: red-g3
+    driver: bridge
