@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Balanceo de Carga</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Dashboard de Balanceo de Carga</h1>
+        <p>Monitoreo de réplicas Docker - Grupo 3</p>
+    </header>
+
+    <main class="container">
+
+        <section class="stats">
+            <div class="card">
+                <h3>Solicitudes totales</h3>
+                <p id="total">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Exitosas</h3>
+                <p id="success">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Fallidas</h3>
+                <p id="failed">0</p>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Prueba de balanceo</h2>
+            <p>Presiona el botón para enviar una solicitud al servidor.</p>
+
+            <button id="sendRequest">
+                Enviar solicitud HTTP
+            </button>
+
+            <div id="result">
+                Esperando solicitudes...
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Historial de solicitudes</h2>
+            <ul id="history"></ul>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
