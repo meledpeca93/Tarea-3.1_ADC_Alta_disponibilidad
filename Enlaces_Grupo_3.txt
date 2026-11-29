@@ -1,0 +1,8 @@
+Arquitectura de Computadoras - Grupo 3
+Tarea 3.1: Escalamiento, balanceo de carga y alta disponibilidad con Docker
+
+Repositorio general del grupo (enlace principal):
+https://github.com/meledpeca93/Tarea-3.1_ADC_Alta_disponibilidad
+
+Aporte individual - Integrante 1 (Pull Request #1):
+https://github.com/meledpeca93/Tarea-3.1_ADC_Alta_disponibilidad/pull/1
