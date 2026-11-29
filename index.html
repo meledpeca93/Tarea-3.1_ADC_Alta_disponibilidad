@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111f" />
+    <title>Alta disponibilidad · Grupo 3</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="Inicio">
+          <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>G3<span class="brand-muted"> / HA Lab</span></span>
+        </a>
+        <div class="topbar-meta">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>Entorno de demostración</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">ARQUITECTURA DISTRIBUIDA · PRUEBA EN VIVO</p>
+            <h1>Alta disponibilidad,<br /><em>visible en cada petición.</em></h1>
+            <p class="hero-text">
+              Observa cómo Nginx distribuye el tráfico entre réplicas Whoami y cómo el servicio se mantiene disponible ante fallos.
+            </p>
+            <div class="hero-actions">
+              <button class="button button-primary" id="request-one" type="button">
+                <span class="button-icon">↗</span> Generar solicitud
+              </button>
+              <button class="button button-secondary" id="request-burst" type="button">
+                Lanzar ráfaga <span class="shortcut">10×</span>
+              </button>
+            </div>
+          </div>
+          <div class="hero-orbit" aria-label="Diagrama visual del balanceador">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="orbit-core"><span>Nginx</span><small>LB / :8085</small></div>
+            <span class="orbit-node node-one">01</span>
+            <span class="orbit-node node-two">02</span>
+            <span class="orbit-node node-three">03</span>
+          </div>
+        </section>
+
+        <section class="metric-grid" aria-label="Métricas de disponibilidad">
+          <article class="metric-card accent-blue">
+            <div class="metric-heading"><span>Solicitudes totales</span><span class="metric-symbol">↗</span></div>
+            <strong id="total-requests">0</strong>
+            <span class="metric-foot">Desde que inició la sesión</span>
+          </article>
+          <article class="metric-card accent-green">
+            <div class="metric-heading"><span>Exitosas</span><span class="status-pill healthy">OK</span></div>
+            <strong id="successful-requests">0</strong>
+            <span class="metric-foot"><span id="success-rate">0%</span> tasa de disponibilidad</span>
+          </article>
+          <article class="metric-card accent-red">
+            <div class="metric-heading"><span>Fallidas</span><span class="status-pill neutral">—</span></div>
+            <strong id="failed-requests">0</strong>
+            <span class="metric-foot">Errores de conexión detectados</span>
+          </article>
+          <article class="metric-card accent-violet">
+            <div class="metric-heading"><span>Réplicas vistas</span><span class="metric-symbol">◎</span></div>
+            <strong id="replica-count">0</strong>
+            <span class="metric-foot">Identificadas por hostname</span>
+          </article>
+        </section>
+
+        <section class="workspace-grid">
+          <article class="panel traffic-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">OBSERVABILIDAD</p><h2>Tráfico en vivo</h2></div>
+              <span class="live-badge"><span class="live-dot"></span> En línea</span>
+            </div>
+            <div class="chart-wrap">
+              <div class="chart-y-axis"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+              <div class="chart-area">
+                <div class="chart-gridline"></div><div class="chart-gridline"></div><div class="chart-gridline"></div><div class="chart-gridline"></div><div class="chart-gridline"></div>
+                <div class="chart-bars" id="chart-bars" aria-label="Distribución de solicitudes por réplica"></div>
+                <div class="chart-labels"><span>Últimas 10 peticiones</span><span>Balanceo dinámico</span></div>
+              </div>
+            </div>
+            <div class="legend"><span><i class="legend-dot blue"></i> Solicitud exitosa</span><span><i class="legend-dot faded"></i> Sin actividad</span></div>
+          </article>
+
+          <article class="panel replicas-panel">
+            <div class="panel-heading">
+              <div><p class="eyebrow">TOPOLOGÍA</p><h2>Réplicas activas</h2></div>
+              <span class="count-label" id="replica-summary">0 detectadas</span>
+            </div>
+            <div class="replica-list" id="replica-list">
+              <div class="empty-state">Genera una solicitud para descubrir las réplicas.</div>
+            </div>
+            <div class="panel-note"><span class="pulse-ring"></span> Docker DNS · red-g3 · resolución cada 5s</div>
+          </article>
+        </section>
+
+        <section class="request-log panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">REGISTRO DE EVENTOS</p><h2>Últimas respuestas</h2></div>
+            <button class="clear-button" id="clear-log" type="button">Limpiar registro</button>
+          </div>
+          <div class="log-table-wrap">
+            <table>
+              <thead><tr><th>Estado</th><th>Réplica</th><th>Ruta</th><th>Hora</th><th>Latencia</th></tr></thead>
+              <tbody id="request-log-body"><tr><td colspan="5" class="empty-row">Todavía no hay solicitudes registradas.</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer><span>GRUPO 3 · ALTA DISPONIBILIDAD</span><span>Nginx + Docker Compose + Whoami</span></footer>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

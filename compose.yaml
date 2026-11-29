@@ -12,6 +12,9 @@ services:
       - "8085:80"
     volumes:
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./index.html:/usr/share/nginx/html/index.html:ro
+      - ./styles.css:/usr/share/nginx/html/styles.css:ro
+      - ./app.js:/usr/share/nginx/html/app.js:ro
     depends_on:
       - whoami
     networks:
