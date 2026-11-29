@@ -1,0 +1,133 @@
+
+ARQUITECTURA DE COMPUTADORAS — GRUPO 3
+Escalamiento, balanceo de carga y alta disponibilidad
+
+REQUISITOS
+
+- Docker Desktop iniciado.
+- Docker Compose.
+- PowerShell.
+- curl.
+- Git Bash o WSL con acceso a Docker (para pruebas.sh).
+
+Abrir una terminal en la carpeta que contiene compose.yaml.
+
+1. Registrar equipo y fecha (PowerShell):
+
+   hostname
+   Get-Date
+
+2. Validar y construir:
+
+   docker compose config --quiet
+   docker compose up -d --build --scale whoami=1
+   docker compose ps
+   docker compose exec nginx nginx -t
+
+3. Comprobar una réplica:
+
+   curl.exe -i http://localhost:8085/api/
+   docker stats --no-stream
+
+4. Escalar a tres réplicas:
+
+   docker compose up -d --scale whoami=3
+   docker compose ps
+   docker stats --no-stream
+
+   Comparar el consumo de CPU y memoria RAM entre
+   una y tres réplicas.
+
+5. Comprobar balanceo (PowerShell):
+
+   1..12 | ForEach-Object { curl.exe -fsS http://localhost:8085/api/ | Select-String Hostname | ForEach-Object { $_.Line } }
+
+   Deben observarse tres hostnames distintos.
+   No se garantiza un orden rotativo estricto.
+
+6. Prueba de fallo y recuperación:
+
+   Ejecutar desde un entorno Bash con acceso a Docker:
+
+   bash pruebas.sh
+
+   El script registra equipo, fecha, respuestas,
+   errores y recuperación.
+
+   Alternativa manual (PowerShell):
+
+   docker stop g3-balanceo-ha-whoami-1
+   Start-Sleep -Seconds 6
+   1..12 | ForEach-Object { curl.exe -i http://localhost:8085/api/ }
+
+   Comprobar que las dos réplicas restantes responden.
+
+   docker start g3-balanceo-ha-whoami-1
+   Start-Sleep -Seconds 6
+   docker compose ps
+   1..12 | ForEach-Object { curl.exe -fsS http://localhost:8085/api/ | Select-String Hostname | ForEach-Object { $_.Line } }
+
+   Comprobar la recuperación de las tres réplicas.
+
+7. Interfaz de demostración:
+
+   Abrir http://localhost:8085/ en el navegador.
+
+8. Al finalizar la demostración:
+
+   docker compose down
+
+
+RESULTADOS DE LAS PRUEBAS
+
+Fecha: 29 de noviembre de 2026.
+
+- Escalamiento de una a tres réplicas: exitoso.
+- Balanceo de carga: tres réplicas identificadas.
+- Tolerancia a fallos: dos réplicas respondieron.
+- Recuperación: tres réplicas reincorporadas al servicio.
+- Solicitudes automatizadas: 36 exitosas de 36.
+- Errores observados: 0.
+- RAM total con una réplica: 7.09 MiB.
+- RAM total con tres réplicas: 14.03 MiB.
+- CPU observada en reposo: 0.00% por contenedor.
+
+
+EVIDENCIAS
+
+Las evidencias se encuentran en la carpeta evidencias.
+
+Evidencia 1: prueba grupal anterior.
+Evidencia 2: prueba grupal anterior.
+Evidencia 3: escalamiento horizontal.
+Evidencia 4: balanceo de carga.
+Evidencia 5: tolerancia a fallos.
+Evidencia 6: recuperación.
+Evidencia 7: consumo de recursos con tres réplicas.
+Evidencia 8: pruebas automatizadas.
+
+Las evidencias 3 a 8 corresponden a las pruebas
+locales realizadas con la versión corregida.
+
+La carpeta Presentacion contiene la presentación
+actualizada en formatos PowerPoint y PDF.
+
+
+LIMITACIONES
+
+Nginx sigue siendo un punto único de fallo.
+Se demuestra tolerancia a la caída de una réplica
+Whoami, no alta disponibilidad integral.
+
+Las pruebas esperan seis segundos para permitir
+la actualización de la resolución DNS. No se
+garantiza la ausencia de interrupciones durante
+ese intervalo.
+
+Las mediciones de recursos se realizaron en reposo
+y pueden variar según el equipo.
+
+
+REPOSITORIO
+
+https://github.com/meledpeca93/Tarea-3.1_ADC_Alta_disponibilidad
